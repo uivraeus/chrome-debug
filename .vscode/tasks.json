@@ -1,0 +1,56 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Serve test-101",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "http.server",
+                "8000",
+                "-d",
+                "test-101"
+            ],
+            "options": {
+                "cwd": "/workspaces/chrome-debug"
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "custom",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "."
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".*",
+                    "endsPattern": "Serving HTTP on"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": false
+            }
+        },
+        {
+            "label": "Stop test-101 server",
+            "type": "shell",
+            "command": "pkill",
+            "args": [
+                "-f",
+                "python -m http.server 8000 -d test-101"
+            ],
+            "options": {
+                "cwd": "/workspaces/chrome-debug"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never",
+                "panel": "dedicated",
+                "clear": false
+            }
+        }
+    ]
+}
