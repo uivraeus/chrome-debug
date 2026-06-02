@@ -13,6 +13,9 @@ window.setTimeout(() => {
 if (timeButton && lastClick) {
   timeButton.addEventListener("click", () => {
     const clickTime = new Date().toLocaleTimeString();
+    console.log(`Button clicked at: ${clickTime}`);
     lastClick.textContent = `Last click: ${clickTime}`;
   });
 }
+
+console.log("Script loaded and event listeners set up.");
