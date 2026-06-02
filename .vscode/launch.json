@@ -2,9 +2,13 @@
     "configurations": [
         {
             "type": "chrome",
-            "name": "http://127.0.0.1:8000",
+            "name": "Launch test-101 in Chrome",
             "request": "launch",
-            "url": "http://127.0.0.1:8000"
+            "url": "http://127.0.0.1:8000",
+            "webRoot": "/workspaces/chrome-debug/test-101",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
         }
     ]
 }
