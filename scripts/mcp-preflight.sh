@@ -7,33 +7,84 @@ fail() {
   exit "${2:-1}"
 }
 
-choose_target() {
+append_unique() {
+  local value="$1"
+  local item
+  [[ -n "$value" ]] || return 0
+
+  for item in "${CANDIDATES[@]}"; do
+    [[ "$item" == "$value" ]] && return 0
+  done
+
+  CANDIDATES+=("$value")
+}
+
+build_candidates() {
+  local value
+
+  # Explicit override comes first.
+  append_unique "${CHROME_DEBUG_HOST:-}"
+
+  # CLI arg wins over auto-discovery when provided.
+  append_unique "${1:-}"
+
+  # Docker Desktop often maps this name to the host.
   if getent hosts host.docker.internal >/dev/null 2>&1; then
-    echo "host.docker.internal"
+    append_unique "host.docker.internal"
+  fi
+
+  # In many container setups this is the local gateway.
+  value="$(ip route | awk '/default/ { print $3; exit }')"
+  append_unique "$value"
+
+  # On WSL2/container hybrids the resolver gateway is sometimes the reachable host hop.
+  value="$(awk '/^nameserver/ { print $2; exit }' /etc/resolv.conf)"
+  append_unique "$value"
+}
+
+probe_target() {
+  local target="$1"
+  local base_url="http://${target}:9222"
+
+  if curl -fsS --max-time 3 "${base_url}/json/version" -o "$VERSION_JSON"; then
+    TARGET="$target"
+    BASE_URL="$base_url"
     return 0
   fi
 
-  ip route | awk '/default/ { print $3; exit }'
+  return 1
 }
 
-TARGET="${1:-}"
-if [[ -z "$TARGET" ]]; then
-  TARGET="$(choose_target)"
-fi
+TARGET=""
+BASE_URL=""
+declare -a CANDIDATES=()
+build_candidates "${1:-}"
 
-[[ -n "$TARGET" ]] || fail "Could not determine host target (host.docker.internal or default gateway)." 10
+[[ ${#CANDIDATES[@]} -gt 0 ]] || fail "Could not determine any host candidate target." 10
 
-BASE_URL="http://${TARGET}:9222"
 VERSION_JSON="$(mktemp)"
 LIST_JSON="$(mktemp)"
 trap 'rm -f "$VERSION_JSON" "$LIST_JSON"' EXIT
 
+echo "Info: Probing Chrome DevTools candidates on port 9222"
+for candidate in "${CANDIDATES[@]}"; do
+  echo "Info: Trying ${candidate}"
+  if probe_target "$candidate"; then
+    break
+  fi
+done
+
+if [[ -z "$TARGET" ]]; then
+  echo "Info: Candidates tested: ${CANDIDATES[*]}"
+  echo "Info: This usually means host routing differs from the container assumptions."
+  echo "Info: If using Windows + WSL2 + devcontainers, start Chrome with:"
+  echo "Info:   --remote-debugging-port=9222 --remote-debugging-address=0.0.0.0 --user-data-dir=%TEMP%\\chrome-profile-mcp"
+  echo "Info: Then find the reachable host IP and rerun: ./scripts/mcp-preflight.sh <host-ip>"
+  fail "Cannot reach any Chrome DevTools endpoint on port 9222 from this container." 20
+fi
+
 echo "Info: Selected target: ${TARGET}"
 echo "Info: Probing ${BASE_URL}/json/version"
-
-if ! curl -fsS --max-time 3 "${BASE_URL}/json/version" -o "$VERSION_JSON"; then
-  fail "Cannot reach ${BASE_URL}. Start Chrome on the host with --remote-debugging-port=9222 and retry." 20
-fi
 
 python3 - "$VERSION_JSON" <<'PY'
 import json

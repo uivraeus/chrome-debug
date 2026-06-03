@@ -7,12 +7,21 @@ Run this before building agent workflows that depend on Chrome DevTools MCP atta
 Networking between host, devcontainer, and WSL/Windows can differ across machines.
 This preflight confirms the assumption that the container can reach Chrome remote debugging on port 9222.
 
+Important: the Docker bridge default gateway (for example 172.17.0.1) is not universally equivalent to the Windows host in WSL2 setups.
+Treat it as one candidate, not a guarantee.
+
 ## Run in VS Code
 
 Use one of these tasks:
 
 - MCP preflight: Chrome 9222 (auto target)
 - MCP preflight: Chrome 9222 (172.17.0.1)
+
+If auto detection fails, run with an explicit host target:
+
+```bash
+./scripts/mcp-preflight.sh <host-ip-or-hostname>
+```
 
 Or run directly:
 
@@ -42,10 +51,18 @@ google-chrome --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-profile-m
 Windows example:
 
 ```powershell
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="%TEMP%\chrome-profile-mcp"
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --remote-debugging-address=0.0.0.0 --user-data-dir="%TEMP%\chrome-profile-mcp"
 ```
 
 Then rerun the preflight task.
+
+If it still fails, verify on Windows first:
+
+```powershell
+curl http://127.0.0.1:9222/json/version
+```
+
+Then identify the host IP that is reachable from the devcontainer and run preflight with that explicit target.
 
 ## MCP server attach mode example
 

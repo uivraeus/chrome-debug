@@ -84,6 +84,23 @@
             }
         },
         {
+            "label": "MCP preflight: Chrome 9222 (prompt target)",
+            "type": "shell",
+            "command": "./scripts/mcp-preflight.sh",
+            "args": [
+                "${input:mcpHostTarget}"
+            ],
+            "options": {
+                "cwd": "/workspaces/chrome-debug"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": false
+            }
+        },
+        {
             "label": "MCP smoke prep: serve + preflight",
             "dependsOrder": "sequence",
             "dependsOn": [
@@ -91,6 +108,14 @@
                 "MCP preflight: Chrome 9222 (auto target)"
             ],
             "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "mcpHostTarget",
+            "type": "promptString",
+            "description": "Host/IP for Chrome remote debugging endpoint (port 9222)",
+            "default": "172.17.0.1"
         }
     ]
 }
