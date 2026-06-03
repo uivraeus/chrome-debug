@@ -82,6 +82,15 @@
                 "panel": "dedicated",
                 "clear": false
             }
+        },
+        {
+            "label": "MCP smoke prep: serve + preflight",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Serve test-101",
+                "MCP preflight: Chrome 9222 (auto target)"
+            ],
+            "problemMatcher": []
         }
     ]
 }
