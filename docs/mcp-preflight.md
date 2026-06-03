@@ -2,6 +2,48 @@
 
 Run this before building agent workflows that depend on Chrome DevTools MCP attach mode.
 
+## Feasibility on Windows + WSL2 + Dev Containers
+
+This experiment is still feasible.
+
+The key is where MCP servers run:
+
+- Workspace MCP config (.vscode/mcp.json) runs in the remote workspace (your devcontainer).
+- User MCP config runs on the local VS Code side (Windows host).
+
+When container-to-host networking is unreliable, prefer local MCP server execution and keep app runtime in the devcontainer.
+
+VS Code port forwarding then acts as the bridge:
+
+1. App runs in container on port 8000.
+2. VS Code forwards that port to local localhost.
+3. Local MCP-controlled browser opens local forwarded URL.
+
+This avoids exposing Chrome remote debugging across interfaces and avoids WSL2 host routing pitfalls.
+
+## Recommended extension setup
+
+Use this combination:
+
+- Dev Containers extension (core for workspace-in-container).
+- Remote - WSL extension (if your repo lives under WSL).
+- Copilot Chat with built-in MCP support.
+
+Optional:
+
+- Install MCP servers from the VS Code MCP gallery (@mcp in Extensions).
+- For browser automation alternatives, test a Playwright MCP server installed in User scope.
+
+## Recommended operating mode for this repo
+
+For Windows + WSL2 environments:
+
+1. Keep development and tasks in the devcontainer.
+2. Configure browser MCP server in User MCP config (local), not workspace MCP config.
+3. Use workspace MCP config only when you explicitly want server execution inside the container.
+
+Note: the preflight script in this repository validates the workspace/remote execution path. If you switch to local User-scope MCP, that preflight can be skipped.
+
 ## Why
 
 Networking between host, devcontainer, and WSL/Windows can differ across machines.
