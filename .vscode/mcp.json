@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "./scripts/run-chrome-devtools-mcp.sh"
+    }
+  }
+}

@@ -65,3 +65,33 @@ Use the URL reported by preflight:
   }
 }
 ```
+
+For this repository, workspace MCP configuration is already added at:
+
+- .vscode/mcp.json
+
+That config uses scripts/run-chrome-devtools-mcp.sh to auto-detect the host target.
+
+## Smoke test in VS Code chat
+
+After preflight returns PASS:
+
+1. Open Chat in VS Code.
+2. Ensure the chrome-devtools MCP server is enabled and trusted.
+3. Run this prompt:
+
+```text
+Open http://127.0.0.1:8000, take a screenshot, list console messages, and summarize any rendering issues.
+```
+
+Expected outcome:
+
+- A screenshot is produced.
+- Console output is returned (or explicitly empty).
+- The agent can describe page structure and obvious visual issues.
+
+If tools do not run, check MCP server output via Command Palette:
+
+- MCP: List Servers
+- Select chrome-devtools
+- Show Output
