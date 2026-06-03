@@ -51,6 +51,37 @@
                 "panel": "dedicated",
                 "clear": false
             }
+        },
+        {
+            "label": "MCP preflight: Chrome 9222 (auto target)",
+            "type": "shell",
+            "command": "./scripts/mcp-preflight.sh",
+            "options": {
+                "cwd": "/workspaces/chrome-debug"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": false
+            }
+        },
+        {
+            "label": "MCP preflight: Chrome 9222 (172.17.0.1)",
+            "type": "shell",
+            "command": "./scripts/mcp-preflight.sh",
+            "args": [
+                "172.17.0.1"
+            ],
+            "options": {
+                "cwd": "/workspaces/chrome-debug"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": false
+            }
         }
     ]
 }
