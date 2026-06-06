@@ -1,8 +1,15 @@
 {
   "servers": {
-    "chrome-devtools": {
+    "chrome-devtools-headless": {
       "type": "stdio",
-      "command": "./scripts/run-chrome-devtools-mcp.sh"
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--headless",
+        "--isolated",
+        "--experimentalPageIdRouting"
+      ]
     }
   }
 }
