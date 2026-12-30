@@ -15,7 +15,7 @@
         },
         {
             "type": "chrome",
-            "name": "Launch test-101 in container Chrome (WSLg)",
+            "name": "Launch test-101 in container Chrome",
             "request": "launch",
             "browserLaunchLocation": "workspace",
             "runtimeExecutable": "/opt/chrome-for-testing/chrome",
