@@ -5,13 +5,20 @@ Chrome debugging. The `test-101` web project is a dummy application used to
 exercise the setup. The instructions assume the devcontainer is opened in
 Visual Studio Code.
 
-The devcontainer runs [`install-tools.sh`](scripts/install-tools.sh) when
-the container is created. It installs APT packages and stable
+When the container is created, the devcontainer runs
+[`postCreateCommand.sh`](.devcontainer/postCreateCommand.sh), which fixes home
+directory ownership and then runs [`install-tools.sh`](scripts/install-tools.sh).
+That script installs APT packages, [Claude Code](https://code.claude.com/docs),
+and stable
 [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/),
 including the Linux dependencies specified in the Chrome download. Both Linux
 amd64 and arm64 are supported natively. Recreating the devcontainer installs the
 latest stable version available at that time. Chrome for Testing does not
 update itself.
+
+Claude Code's settings, sign-in and history live in `~/.claude`, which is
+mounted from the `chrome-debug-claude-home` Docker volume so that they survive
+container rebuilds. Remove that volume to start fresh.
 
 Container Chrome's visible-window workflows require a graphical display
 accessible from the container. On WSL2, WSLg must be enabled. On native Linux,
@@ -36,8 +43,12 @@ server.
 The MCP servers are defined in [`.mcp.json`](.mcp.json).
 
 1. Run the **Serve test-101** task.
-2. In VS Code Chat, enable and trust the `chrome-devtools-headless` MCP server.
-   Run **Chat: Open Customizations** and select **MCP Servers** to find it.
+2. Enable the `chrome-devtools-headless` MCP server in your agent:
+   - **Claude Code**: start `claude` in the repository root, or open the VS Code
+     extension, and approve the project's MCP servers when prompted. Run `/mcp`
+     to check their status.
+   - **VS Code Chat**: enable and trust the server. Run
+     **Chat: Open Customizations** and select **MCP Servers** to find it.
 3. Ask the agent:
 
    ```text
@@ -68,8 +79,9 @@ This browser is separate from the ones started with F5.
 
 ## Troubleshooting
 
-For MCP errors, run **MCP: List Servers**, select the server you are using,
-and choose **Show Output**. The first run needs network access for `npx` to
-download the server. If Chrome fails with `No usable sandbox`, container or
-host security policies may be blocking its sandbox. See the upstream
+For MCP errors in VS Code Chat, run **MCP: List Servers**, select the server you
+are using, and choose **Show Output**. In Claude Code, run `/mcp`. The first run
+needs network access for `npx` to download the server. If Chrome fails with
+`No usable sandbox`, container or host security policies may be blocking its
+sandbox. See the upstream
 [troubleshooting guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/troubleshooting.md).
