@@ -4,6 +4,20 @@
             "type": "chrome",
             "name": "Launch test-101 in Chrome",
             "request": "launch",
+            "url": "http://127.0.0.1:8000",
+            "preLaunchTask": "Serve test-101",
+            "postDebugTask": "Stop test-101 server",
+            "internalConsoleOptions": "openOnSessionStart",
+            "webRoot": "/workspaces/chrome-debug/test-101",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "type": "chrome",
+            "name": "Launch test-101 in container Chrome (WSLg)",
+            "request": "launch",
+            "browserLaunchLocation": "workspace",
             "runtimeExecutable": "/opt/chrome-for-testing/chrome",
             "url": "http://127.0.0.1:8000",
             "preLaunchTask": "Serve test-101",

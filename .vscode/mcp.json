@@ -13,6 +13,22 @@
         "--no-usage-statistics",
         "--no-performance-crux"
       ]
+    },
+    "chrome-devtools-headed": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--executable-path=/opt/chrome-for-testing/chrome",
+        "--isolated",
+        "--page-id-routing",
+        "--no-usage-statistics",
+        "--no-performance-crux"
+      ],
+      "env": {
+        "DISPLAY": "${env:DISPLAY}"
+      }
     }
   }
 }
