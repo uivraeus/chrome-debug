@@ -19,8 +19,11 @@ server.
 
 ## Agent-driven debugging
 
+The MCP servers are defined in [`.mcp.json`](../.mcp.json).
+
 1. Run the **Serve test-101** task.
 2. In VS Code Chat, enable and trust the `chrome-devtools-headless` MCP server.
+   Run **Chat: Open Customizations** and select **MCP Servers** to find it.
 3. Ask the agent:
 
    ```text
@@ -42,7 +45,7 @@ This browser is separate from the ones started with F5.
 
 ## Troubleshooting
 
-For MCP errors, run **MCP: List Servers**, select `chrome-devtools-headless`,
+For MCP errors, run **MCP: List Servers**, select the server you are using,
 and choose **Show Output**. The first run needs network access for `npx` to
 download the server. Chrome also needs a working Linux sandbox; container or
 host security policies may prevent it from launching with `No usable sandbox`.

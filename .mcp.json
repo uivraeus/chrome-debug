@@ -1,5 +1,5 @@
 {
-  "servers": {
+  "mcpServers": {
     "chrome-devtools-headless": {
       "type": "stdio",
       "command": "npx",
@@ -12,7 +12,8 @@
         "--page-id-routing",
         "--no-usage-statistics",
         "--no-performance-crux"
-      ]
+      ],
+      "tools": ["*"]
     },
     "chrome-devtools-headed": {
       "type": "stdio",
@@ -27,8 +28,9 @@
         "--no-performance-crux"
       ],
       "env": {
-        "DISPLAY": "${env:DISPLAY}"
-      }
+        "DISPLAY": "${DISPLAY}"
+      },
+      "tools": ["*"]
     }
   }
 }
