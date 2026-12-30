@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # APT packages
-apt-get update
-DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+sudo apt-get update
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
   ca-certificates \
   curl \
   jq \
@@ -28,12 +28,18 @@ if ! url="$(curl -fsSL --max-time 30 \
 fi
 
 curl -fsSL "$url" -o /tmp/chrome-for-testing.zip
-unzip -q /tmp/chrome-for-testing.zip -d /opt
-mv "/opt/chrome-$platform" /opt/chrome-for-testing
+sudo unzip -q /tmp/chrome-for-testing.zip -d /opt 
+sudo mv "/opt/chrome-$platform" /opt/chrome-for-testing
 rm /tmp/chrome-for-testing.zip
 
 # Chrome's archive specifies its version-dependent APT dependencies.
-DEBIAN_FRONTEND=noninteractive apt-get satisfy -y --no-install-recommends \
-  "$(paste -sd, /opt/chrome-for-testing/deb.deps)"
+sudo DEBIAN_FRONTEND=noninteractive apt-get satisfy -y --no-install-recommends \
+  "$(sudo paste -sd, /opt/chrome-for-testing/deb.deps)"
 
+# Fail early if Chrome cannot start
 /opt/chrome-for-testing/chrome --version
+
+# Claude in the devcontainer
+if ! command -v claude >/dev/null 2>&1; then
+  curl -fsSL https://claude.ai/install.sh | bash
+fi
