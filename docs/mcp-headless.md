@@ -1,10 +1,12 @@
 # Chrome debugging in the devcontainer
 
-The devcontainer installs stable [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/)
-and its Linux dependencies when the container is created. Both Linux amd64 and
-arm64 are supported natively. Recreating the devcontainer installs the latest
-stable version available at that time. Chrome for Testing does not update
-itself.
+The devcontainer runs [`install-tools.sh`](../scripts/install-tools.sh) when
+the container is created. It installs APT packages and stable
+[Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/),
+including the Linux dependencies specified in the Chrome download. Both Linux
+amd64 and arm64 are supported natively. Recreating the devcontainer installs the
+latest stable version available at that time. Chrome for Testing does not
+update itself.
 
 ## Manual debugging
 

@@ -8,7 +8,7 @@
 		"ghcr.io/devcontainers/features/python:1": {},
 		"ghcr.io/devcontainers/features/docker-in-docker:4": {},
 	},
-	"postCreateCommand": "sudo -A ./scripts/install-chrome.sh"
+	"postCreateCommand": "sudo -A ./scripts/install-tools.sh"
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
