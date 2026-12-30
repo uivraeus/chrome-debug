@@ -1,10 +1,10 @@
 # Chrome debugging in the devcontainer
 
 The devcontainer installs stable [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/)
-and its Linux dependencies when the image is built. Both Linux amd64 and arm64
-are supported natively. Rebuild the devcontainer after changing the setup; a
-rebuild without cache picks up a newer Chrome version. Chrome for Testing does
-not update itself.
+and its Linux dependencies when the container is created. Both Linux amd64 and
+arm64 are supported natively. Recreating the devcontainer installs the latest
+stable version available at that time. Chrome for Testing does not update
+itself.
 
 ## Manual debugging
 
