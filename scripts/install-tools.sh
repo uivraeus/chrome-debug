@@ -36,6 +36,7 @@ rm /tmp/chrome-for-testing.zip
 sudo DEBIAN_FRONTEND=noninteractive apt-get satisfy -y --no-install-recommends \
   "$(sudo paste -sd, /opt/chrome-for-testing/deb.deps)"
 
+# Fail early if Chrome cannot start
 /opt/chrome-for-testing/chrome --version
 
 # Claude in the devcontainer
