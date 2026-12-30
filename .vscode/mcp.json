@@ -7,8 +7,11 @@
         "-y",
         "chrome-devtools-mcp@latest",
         "--headless",
+        "--executable-path=/opt/chrome-for-testing/chrome",
         "--isolated",
-        "--experimentalPageIdRouting"
+        "--page-id-routing",
+        "--no-usage-statistics",
+        "--no-performance-crux"
       ]
     }
   }
